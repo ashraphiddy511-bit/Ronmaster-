@@ -1,0 +1,6 @@
+{
+  "name": "RonMaster",
+  "description": "4K video and audio editing studio with custom transitions, color filters, cloud project sync, and direct social media export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

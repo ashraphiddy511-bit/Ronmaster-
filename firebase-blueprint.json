@@ -1,0 +1,128 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated creator profile, cloud quota, and studio export defaults.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Creator display name (1-80 chars)" },
+        "planTier": { "type": "string", "enum": ["FREE", "PRO", "STUDIO"] },
+        "storageQuotaMb": { "type": "integer", "description": "Cloud storage quota in MB" },
+        "storageUsedMb": { "type": "integer", "description": "Cloud storage currently used in MB" },
+        "defaultResolution": { "type": "string", "enum": ["HD_1080P", "UHD_4K", "RAW_4K_60"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "planTier", "storageQuotaMb", "storageUsedMb", "defaultResolution", "createdAt", "updatedAt"]
+    },
+    "StudioProject": {
+      "title": "StudioProject",
+      "description": "Video and audio editing project synced to user cloud storage.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string", "description": "Project title (1-80 chars)" },
+        "aspectRatio": { "type": "string", "enum": ["RATIO_16_9", "RATIO_9_16", "RATIO_1_1", "RATIO_4_5"] },
+        "resolution": { "type": "string", "enum": ["HD_1080P", "UHD_4K", "RAW_4K_60"] },
+        "fps": { "type": "integer", "enum": [24, 30, 60] },
+        "durationSec": { "type": "integer" },
+        "activeFilter": { "type": "string", "enum": ["NONE", "TEAL_ORANGE", "CYBER_NEON", "GOLDEN_HOUR", "NOIR_FILM", "NORDIC_ICE", "KODAK_2383", "ANAMORPHIC"] },
+        "filterIntensity": { "type": "integer" },
+        "exposure": { "type": "integer" },
+        "contrast": { "type": "integer" },
+        "saturation": { "type": "integer" },
+        "activeTransition": { "type": "string", "enum": ["CUT", "CROSS_DISSOLVE", "WHIP_PAN", "ZOOM_BLUR", "GLITCH_SYNC", "LUMA_FADE", "FLASH_WHITE"] },
+        "transitionDurationMs": { "type": "integer" },
+        "masterVolume": { "type": "integer" },
+        "voiceGainDb": { "type": "integer" },
+        "musicVolume": { "type": "integer" },
+        "noiseReduction": { "type": "integer" },
+        "eqPreset": { "type": "string", "enum": ["FLAT", "VOCAL_CRISP", "BASS_BOOST", "CINEMA_WIDE", "PODCAST"] },
+        "clipCount": { "type": "integer" },
+        "coverKey": { "type": "string", "enum": ["SUNSET", "NEON", "ALPINE", "STUDIO"] },
+        "status": { "type": "string", "enum": ["DRAFT", "CLOUD_SYNCED", "EXPORTED"] },
+        "cloudSizeMb": { "type": "integer" },
+        "socialTarget": { "type": "string", "enum": ["YOUTUBE_4K", "TIKTOK_REELS", "INSTAGRAM", "SHORTS", "CLOUD_DRIVE"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId", "title", "aspectRatio", "resolution", "fps", "durationSec",
+        "activeFilter", "filterIntensity", "exposure", "contrast", "saturation",
+        "activeTransition", "transitionDurationMs", "masterVolume", "voiceGainDb",
+        "musicVolume", "noiseReduction", "eqPreset", "clipCount", "coverKey",
+        "status", "cloudSizeMb", "socialTarget", "createdAt", "updatedAt"
+      ]
+    },
+    "TimelineClip": {
+      "title": "TimelineClip",
+      "description": "Individual video or audio clip on a project timeline.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "projectId": { "type": "string" },
+        "trackType": { "type": "string", "enum": ["VIDEO", "VOICE", "MUSIC", "SFX"] },
+        "label": { "type": "string", "description": "Clip label (1-60 chars)" },
+        "sourceKey": { "type": "string", "enum": ["SUNSET", "NEON", "ALPINE", "STUDIO", "LOCAL_URI"] },
+        "localUri": { "type": "string", "description": "Optional content:// URI from Photo Picker or SAF (0-500 chars)" },
+        "startMs": { "type": "integer" },
+        "durationMs": { "type": "integer" },
+        "trimStartMs": { "type": "integer" },
+        "volume": { "type": "integer" },
+        "speedPercent": { "type": "integer" },
+        "transitionAfter": { "type": "string", "enum": ["CUT", "CROSS_DISSOLVE", "WHIP_PAN", "ZOOM_BLUR", "GLITCH_SYNC", "LUMA_FADE", "FLASH_WHITE"] },
+        "muted": { "type": "boolean" },
+        "orderIndex": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId", "projectId", "trackType", "label", "sourceKey", "localUri",
+        "startMs", "durationMs", "trimStartMs", "volume", "speedPercent",
+        "transitionAfter", "muted", "orderIndex", "createdAt", "updatedAt"
+      ]
+    },
+    "ExportRecord": {
+      "title": "ExportRecord",
+      "description": "Record of a 4K export render, cloud backup, or social media share.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "projectId": { "type": "string" },
+        "projectTitle": { "type": "string" },
+        "resolution": { "type": "string", "enum": ["HD_1080P", "UHD_4K", "RAW_4K_60"] },
+        "codec": { "type": "string", "enum": ["H265_HEVC", "H264_AVC", "PRORES_PROXY"] },
+        "fps": { "type": "integer", "enum": [24, 30, 60] },
+        "bitrateMbps": { "type": "integer" },
+        "estimatedSizeMb": { "type": "integer" },
+        "destination": { "type": "string", "enum": ["YOUTUBE_4K", "TIKTOK_REELS", "INSTAGRAM", "SHORTS", "CLOUD_DRIVE"] },
+        "status": { "type": "string", "enum": ["READY", "SHARED", "ARCHIVED"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId", "projectId", "projectTitle", "resolution", "codec", "fps",
+        "bitrateMbps", "estimatedSizeMb", "destination", "status", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Authenticated creator profile and cloud quota settings."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "StudioProject" },
+      "description": "User-owned RonMaster video and audio editing projects."
+    },
+    "/users/{userId}/projects/{projectId}/clips/{clipId}": {
+      "schema": { "$ref": "TimelineClip" },
+      "description": "Timeline video and audio clips belonging to a studio project."
+    },
+    "/users/{userId}/exports/{exportId}": {
+      "schema": { "$ref": "ExportRecord" },
+      "description": "Completed 4K export and social share history records."
+    }
+  }
+}

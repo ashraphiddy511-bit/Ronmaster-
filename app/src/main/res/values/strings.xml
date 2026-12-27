@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">RonMaster</string>
+    <string name="brand_wordmark">RONMASTER</string>
+    <string name="studio_tagline">4K Video &amp; Audio Studio</string>
+    <string name="auth_headline">Cut, Grade &amp; Master in 4K</string>
+    <string name="auth_subtitle">Custom transitions, studio color grading, multi-track audio mixing, and direct cloud project sync.</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="nav_projects">Projects</string>
+    <string name="nav_studio">Studio</string>
+    <string name="nav_export">Export</string>
+    <string name="nav_cloud">Pro &amp; Cloud</string>
+    <string name="new_project">New Project</string>
+    <string name="empty_projects_title">Your Cloud Studio Is Ready</string>
+    <string name="empty_projects_subtitle">Create your first 4K edit or load a sample multi-track timeline to start grading and mixing.</string>
+    <string name="load_sample_project">Load Sample Cut</string>
+    <string name="cloud_synced">Cloud Synced</string>
+    <string name="sync_now">Sync</string>
+    <string name="export_4k">Export 4K</string>
+    <string name="import_video">Import Media</string>
+    <string name="import_audio">Import Audio</string>
+    <string name="share_export">Share</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="play_billing_note">Subscription tiers are configured for Google Play Billing. Selecting a tier here previews its cloud quota and 4K export unlocks in your synced profile.</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+</resources>
